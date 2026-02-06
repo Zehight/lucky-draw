@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢乐抽奖</title>
+    <style>
+        body { font-family: 'PingFang SC', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+        .container { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 350px; }
+        h1 { color: #d32f2f; margin-bottom: 1.5rem; }
+        .display { font-size: 3rem; font-weight: bold; color: #333; margin: 2rem 0; min-height: 4.5rem; display: flex; align-items: center; justify-content: center; border: 2px dashed #ddd; border-radius: 12px; }
+        button { background-color: #d32f2f; color: white; border: none; padding: 1rem 2rem; font-size: 1.2rem; border-radius: 50px; cursor: pointer; transition: transform 0.2s, background-color 0.2s; box-shadow: 0 4px 6px rgba(211,47,47,0.3); }
+        button:hover { background-color: #b71c1c; transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+        .history { margin-top: 1.5rem; text-align: left; font-size: 0.9rem; color: #666; max-height: 100px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 幸运抽奖</h1>
+        <div class="display" id="result">?</div>
+        <button onclick="startDraw()" id="btn">开始抽奖</button>
+        <div class="history" id="history">中奖记录：</div>
+    </div>
+    <script>
+        const names = ["主人", "琪比莫斯", "Cursor", "OpenClaw", "张三", "李四", "王五"];
+        let rolling = false;
+        let interval;
+
+        function startDraw() {
+            const btn = document.getElementById('btn');
+            const display = document.getElementById('result');
+            const history = document.getElementById('history');
+
+            if (!rolling) {
+                rolling = true;
+                btn.innerText = "停止";
+                interval = setInterval(() => {
+                    display.innerText = names[Math.floor(Math.random() * names.length)];
+                }, 50);
+            } else {
+                rolling = false;
+                btn.innerText = "开始抽奖";
+                clearInterval(interval);
+                const winner = display.innerText;
+                const p = document.createElement('div');
+                p.innerText = `[${new Date().toLocaleTimeString()}] ${winner}`;
+                history.appendChild(p);
+            }
+        }
+    </script>
+</body>
+</html>
